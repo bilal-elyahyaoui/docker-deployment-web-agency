@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  # Service principal : l'application web
+  app:
+    build: .                    # Construire depuis le Dockerfile dans ce dossier
+    image: mon-app:1.0          # Nom de l'image
+    container_name: conteneur-app
+    ports:
+      - "8080:3000"             # Port hôte:port conteneur
+    restart: unless-stopped     # Redémarrer automatiquement sauf si arrêt manuel
+    volumes:
+      - app-logs:/app/logs      # Volume pour persister les logs
+    networks:
+      - reseau-app
+
+volumes:
+  app-logs:                     # Déclaration du volume nommé
+
+networks:
+  reseau-app:                   # Réseau interne Docker dédié à l'application
+    driver: bridge
